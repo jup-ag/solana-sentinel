@@ -187,8 +187,7 @@ mod tests {
                     ..Default::default()
                 }),
                 slot: 7,
-                is_startup: false,
-                bank_id: None,
+                ..Default::default()
             })),
             created_at: None,
         }

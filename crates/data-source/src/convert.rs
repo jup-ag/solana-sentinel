@@ -40,8 +40,7 @@ pub fn account_update(
             txn_signature: None,
         }),
         slot,
-        is_startup: false,
-        bank_id: None,
+        ..Default::default()
     })
 }
 
@@ -160,7 +159,7 @@ pub fn transaction_update(
                 index: 0,
             }),
             slot,
-            bank_id: 0,
+            ..Default::default()
         },
         account_keys,
         failed,
