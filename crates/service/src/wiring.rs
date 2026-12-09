@@ -2,7 +2,8 @@
 //! [`Router`] and [`CooldownGate`], validating along the way.
 
 use crate::config::service::{
-    BetterstackSinkConfig, ClickhouseConfig, DiscordConfig, SinkConfig, SlackConfig,
+    BetterstackSinkConfig, ClickhouseConfig, DiscordConfig, GrafanaIrmConfig, SinkConfig,
+    SlackConfig,
 };
 use crate::config::{ProgramRules, SentinelConfig};
 use alerting::cooldown_gate::CooldownGate;
@@ -12,6 +13,7 @@ use alerting::router::Router;
 use alerting::sinks::betterstack::BetterstackSink;
 use alerting::sinks::clickhouse::ClickhouseSink;
 use alerting::sinks::discord::DiscordSink;
+use alerting::sinks::grafana_irm::GrafanaIrmSink;
 use alerting::sinks::slack::SlackSink;
 use alerting::sinks::stdout::StdoutSink;
 use alerting::sinks::{AlertSink, AlertSinkError};
@@ -93,6 +95,7 @@ fn build_sinks(cfgs: &[SinkConfig]) -> Result<HashMap<SinkId, Box<dyn AlertSink>
             SinkConfig::Slack(s) => Box::new(build_slack(s)?),
             SinkConfig::Discord(d) => Box::new(build_discord(d)?),
             SinkConfig::Betterstack(b) => Box::new(build_betterstack(b)?),
+            SinkConfig::GrafanaIrm(g) => Box::new(build_grafana_irm(g)?),
             SinkConfig::Stdout(s) => Box::new(StdoutSink::new(s.id.clone())),
         };
         out.insert(id, sink);
@@ -129,6 +132,19 @@ fn build_discord(cfg: &DiscordConfig) -> Result<DiscordSink, WiringError> {
         cfg.webhook_url.clone(),
         cfg.bot_token.clone(),
         cfg.channel_id.clone(),
+        cfg.timeout_seconds,
+    )
+    .map_err(|source| WiringError::SinkBuild {
+        id: cfg.id.clone(),
+        source,
+    })
+}
+
+fn build_grafana_irm(cfg: &GrafanaIrmConfig) -> Result<GrafanaIrmSink, WiringError> {
+    GrafanaIrmSink::build(
+        cfg.id.clone(),
+        &cfg.integration_url,
+        cfg.auth_token.as_deref(),
         cfg.timeout_seconds,
     )
     .map_err(|source| WiringError::SinkBuild {

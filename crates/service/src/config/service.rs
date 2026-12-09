@@ -131,6 +131,7 @@ pub enum SinkConfig {
     Slack(SlackConfig),
     Discord(DiscordConfig),
     Betterstack(BetterstackSinkConfig),
+    GrafanaIrm(GrafanaIrmConfig),
     /// JSON lines on stdout; for local runs.
     Stdout(StdoutSinkConfig),
 }
@@ -142,6 +143,7 @@ impl SinkConfig {
             Self::Slack(s) => &s.id,
             Self::Discord(d) => &d.id,
             Self::Betterstack(b) => &b.id,
+            Self::GrafanaIrm(g) => &g.id,
             Self::Stdout(s) => &s.id,
         }
     }
@@ -202,6 +204,33 @@ impl std::fmt::Debug for DiscordConfig {
             .field("webhook_url", &redacted(&self.webhook_url))
             .field("bot_token", &redacted(&self.bot_token))
             .field("channel_id", &self.channel_id)
+            .field("timeout_seconds", &self.timeout_seconds)
+            .finish()
+    }
+}
+
+/// Grafana IRM: a "Formatted Webhook" integration. `auth_token` is a `glsa_` service
+/// account token, needed only if the integration requires one.
+#[derive(Clone, Deserialize)]
+pub struct GrafanaIrmConfig {
+    pub id: SinkId,
+    pub integration_url: String,
+    #[serde(default)]
+    pub auth_token: Option<String>,
+    #[serde(default = "defaults::grafana_irm_timeout_seconds")]
+    pub timeout_seconds: u64,
+}
+
+// Hand-written so a Debug-printed config never shows the integration URL or the token.
+impl std::fmt::Debug for GrafanaIrmConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("GrafanaIrmConfig")
+            .field("id", &self.id)
+            .field("integration_url", &"<redacted>")
+            .field(
+                "auth_token",
+                &self.auth_token.as_ref().map(|_| "<redacted>"),
+            )
             .field("timeout_seconds", &self.timeout_seconds)
             .finish()
     }
@@ -293,6 +322,10 @@ mod defaults {
     }
 
     pub fn discord_timeout_seconds() -> u64 {
+        10
+    }
+
+    pub fn grafana_irm_timeout_seconds() -> u64 {
         10
     }
 
