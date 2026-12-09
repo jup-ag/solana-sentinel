@@ -6,6 +6,7 @@ use tracing::warn;
 pub mod betterstack;
 pub mod clickhouse;
 pub mod discord;
+pub mod grafana_irm;
 pub mod slack;
 pub mod stdout;
 
@@ -19,6 +20,8 @@ pub enum AlertSinkError {
     BetterStackSinkError(String),
     #[error("discord sink error: {0}")]
     DiscordSinkError(String),
+    #[error("grafana irm sink error: {0}")]
+    GrafanaIrmSinkError(String),
 }
 
 #[async_trait]

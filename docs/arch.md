@@ -43,7 +43,7 @@
               └──────────────────────┬──────────────────────┘
                 ┌─────────────┬──────┴──────┬─────────────┐
                 ▼             ▼             ▼             ▼
-             stdout      ClickHouse       Slack      Betterstack
+             stdout      ClickHouse   Slack/Discord  Betterstack/Grafana IRM
 
       also running: slot checkpoint · /metrics · /health · heartbeat
 ```

@@ -126,6 +126,18 @@ incident_auth_token = "REPLACE_ME"
 escalation_policy_id = "REPLACE_ME"
 requester_email = "REPLACE_ME"
 
+# Grafana IRM: a "Formatted Webhook" integration (IRM > Integrations > New > Formatted
+# Webhook). Alerts group by fleet dedup key; route on `payload.severity` in IRM.
+# Groups are never auto-resolved (no `state: ok` is sent): resolve them in IRM, or an
+# acknowledged group silently absorbs a recurrence of a monitor-scoped rule.
+[[sinks]]
+type = "grafana_irm"
+id = "grafana-irm"
+integration_url = "https://oncall-prod-us-central-0.grafana.net/integrations/v1/formatted_webhook/REPLACE_ME/"
+# Only if the integration requires a service account token (glsa_...).
+# auth_token = "REPLACE_ME"
+timeout_seconds = 10
+
 # Optional; shown with defaults. The cooldown gate dedups an alert before it reaches a
 # sink, in two layers: the local gate (this node, within the rule's
 # `cooldown_period_seconds`) and the fleet gate (any node). Set either to false to skip it.

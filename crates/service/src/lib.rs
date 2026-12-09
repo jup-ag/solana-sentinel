@@ -112,7 +112,7 @@ pub async fn run(opts: RunOptions) -> anyhow::Result<()> {
         &tracker,
     );
 
-    // alerts channel to send alerts from the consumer service to the alerting service(clickhouse, slack and betterstack sinks)
+    // alerts channel to send alerts from the consumer service to the alerting service (all configured sinks)
     let (alerts_tx, alerts_rx) = mpsc::channel(1024);
 
     // start the consumer service which starts processing messages from grpc + bootstraps any cached state from the rpc
