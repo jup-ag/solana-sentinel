@@ -4238,9 +4238,8 @@ dependencies = [
 
 [[package]]
 name = "shipstern"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5fdc147b5be7820f230719cb3a6689277a831993be3d3c39672dddfdeeb23f0f"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "async-trait",
  "clap",
@@ -4259,9 +4258,8 @@ dependencies = [
 
 [[package]]
 name = "shipstern-codama-from-anchor"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9206a77fde442c77cfd9c6b91cf14b1908e9d19eaceab4e534c3a62fba4bf40"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "anchor-lang-idl",
  "bs58",
@@ -4275,9 +4273,8 @@ dependencies = [
 
 [[package]]
 name = "shipstern-core"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a74114430dce3d633c85dd3b46f6718c74cb0b3a91cdaa9ec44505beab507d24"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "base64 0.22.1",
  "borsh",
@@ -4290,9 +4287,8 @@ dependencies = [
 
 [[package]]
 name = "shipstern-parser"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b33601c387c6e0883899b23e4109d377c334044735d515f5b5c7519852740f5b"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "base64 0.22.1",
  "bs58",
@@ -4303,9 +4299,8 @@ dependencies = [
 
 [[package]]
 name = "shipstern-proc-macro"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1745aa2f2361b7befa93660bd3152292111c6baddc2370c373df3348d4910719"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "base64 0.22.1",
  "bs58",
@@ -4322,20 +4317,19 @@ dependencies = [
 
 [[package]]
 name = "shipstern-slot-parser"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0168d9f1d8bca7b39791e835120ea49c8f4a4ab33c596d55048b84a12590c518"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "shipstern-core",
 ]
 
 [[package]]
 name = "shipstern-spl-token-parser"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec9737a67befd455f9033011382458db7aba4fade7604e8d8610bdf7d20016a3"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "bs58",
+ "prost",
  "shipstern-core",
  "shipstern-parser",
  "shipstern-proc-macro",
@@ -4347,9 +4341,8 @@ dependencies = [
 
 [[package]]
 name = "shipstern-yellowstone-grpc-source"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67d1df3d7a63206052ab7b8a44c6eac3ba0b215a45ce643c97732f91dd539620"
+version = "0.14.0"
+source = "git+https://github.com/solana-rpc/shipstern?tag=v0.14.0#67186a0aad3a878a459b53bd05f9aedfc626364e"
 dependencies = [
  "async-trait",
  "clap",
@@ -7382,11 +7375,10 @@ dependencies = [
 
 [[package]]
 name = "yellowstone-grpc-client"
-version = "13.2.1"
+version = "17.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "522f732c75365ae8e7c1d4607f33fa7acb163389f00debfa773ed2e7566cc94b"
+checksum = "43ced826981137d483a05ad37e9a0aeb98c8dd38d8ba0e1eb6f74c3eabc87fb2"
 dependencies = [
- "arc-swap",
  "bytes",
  "futures",
  "hyper",
@@ -7403,9 +7395,9 @@ dependencies = [
 
 [[package]]
 name = "yellowstone-grpc-proto"
-version = "12.7.0"
+version = "14.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5c845c3eaa82bf075d1e553826e629eda16a74e9fdbe886ec07bd7434d132af"
+checksum = "8f913b2244559b96aa636abf53188a7df450e14a3f8cb5b3e5d3202822759ff4"
 dependencies = [
  "anyhow",
  "prost",
