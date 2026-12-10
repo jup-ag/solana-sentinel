@@ -188,6 +188,7 @@ mod tests {
                 }),
                 slot: 7,
                 is_startup: false,
+                bank_id: None,
             })),
             created_at: None,
         }

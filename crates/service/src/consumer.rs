@@ -130,7 +130,6 @@ impl ConsumerService {
                         accept_compression: None,
                         auto_reconnect: c.auto_reconnect,
                         reconnect_max_retries: None,
-                        reconnect_slot_retention: None,
                     },
                     &c.buffer,
                 )
