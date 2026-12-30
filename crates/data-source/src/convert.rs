@@ -41,6 +41,7 @@ pub fn account_update(
         }),
         slot,
         is_startup: false,
+        bank_id: None,
     })
 }
 
@@ -159,6 +160,7 @@ pub fn transaction_update(
                 index: 0,
             }),
             slot,
+            bank_id: 0,
         },
         account_keys,
         failed,

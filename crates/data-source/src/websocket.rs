@@ -333,6 +333,7 @@ impl WebsocketSource {
                         parent: Some(info.parent),
                         status: 0,
                         dead_error: None,
+                        bank_id: None,
                     }),
                 ))
             }
